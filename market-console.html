@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://perekuphelper-api.bangee228.workers.dev; base-uri 'none'; form-action 'none'">
+  <title>PerekupHelper — проверка Market Engine</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#09090c;color:#f5f5f7;font:15px/1.55 system-ui,sans-serif}
+    main{max-width:760px;margin:48px auto;padding:24px}
+    .panel{border:1px solid #292932;border-radius:20px;padding:24px;background:#121217}
+    h1{font-size:clamp(23px,5vw,32px);line-height:1.15;margin:0 0 12px}
+    .brand{color:#ff334f;font-weight:800;margin:0 0 15px}
+    label{display:block;color:#b5b5bf;font-size:13px;font-weight:600;margin:20px 0 6px}
+    input,select{padding:12px;width:100%;border:1px solid #34343e;border-radius:9px;color:white;background:#09090c;font:inherit}
+    input:focus{outline:2px solid #ff334f}
+    button{border:1px solid #ff334f;border-radius:9px;background:#ff334f;color:#fff;font:inherit;font-weight:700;padding:11px 15px;cursor:pointer}
+    button.secondary{background:#19191f;border-color:#34343e}
+    button:disabled{opacity:.5;cursor:default}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .hint{color:#ababba;font-size:13px}
+    #status{min-height:24px;margin-top:20px;font-weight:650;overflow-wrap:anywhere}
+    #status[data-kind=ok]{color:#8ce5b5}#status[data-kind=error]{color:#ff8795}
+    pre{background:#09090c;padding:15px;border:1px solid #292932;border-radius:10px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-height:520px}
+    pre:empty{display:none}
+    @media(max-width:480px){main{margin:10px auto;padding:12px}.panel{padding:18px}}
+  </style>
+</head>
+<body>
+<main>
+  <p class="brand">PerekupHelper</p>
+  <div class="panel">
+    <h1>Market Engine 3.10</h1>
+    <p class="hint">Временный инструмент диагностики собственного API. Токен используется только для ручного POST-запроса, не сохраняется и не включается в URL.</p>
+    <form id="form" autocomplete="off">
+      <label for="region">Рыночная выборка</label>
+      <select id="region"><option value="russia">Вся Россия</option><option value="moscow">Москва</option><option value="spb">Санкт-Петербург</option></select>
+      <label for="token">ADMIN_TOKEN из Cloudflare</label>
+      <input id="token" type="password" autocomplete="off" spellcheck="false" maxlength="512">
+      <div class="actions">
+        <button id="run" type="submit" disabled>Запустить анализ</button>
+        <button id="read" type="button" class="secondary" disabled>Прочитать сохранённые результаты</button>
+      </div>
+    </form>
+    <p class="hint">Запуск выбранной выборки может использовать один запрос Visi; повторный запуск в течение часа использует кэш, если выборка уже сохранена. Чтение сохранённых результатов не обращается к Visi. Не запускай запрос повторно при тайм-ауте, пока не проверишь сохранённый результат.</p>
+    <div id="status" role="status" aria-live="polite"></div>
+    <pre id="result" aria-live="polite"></pre>
+  </div>
+</main>
+<script>
+(()=>{
+  "use strict";
+  const API="https://perekuphelper-api.bangee228.workers.dev";
+  const SITE="https://makkenz11.github.io";
+  const e=id=>document.getElementById(id);
+  const localOK=location.origin===SITE;
+  let busy=false;
+  function show(message,kind=""){
+    e("status").textContent=message;
+    e("status").dataset.kind=kind;
+  }
+  function lock(value){
+    busy=value;
+    e("run").disabled=value||!localOK;
+    e("read").disabled=value||!localOK;
+    e("region").disabled=value;
+  }
+  async function send(run){
+    if(busy||!localOK)return;
+    const token=run?e("token").value:"";
+    if(run&&!token){show("Введи ADMIN_TOKEN.", "error");return}
+    e("token").value="";
+    lock(true);
+    e("result").textContent="";
+    show(run?"Запрос отправляется…":"Читаем сохранённые результаты…");
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),60000);
+    try{
+      const headers={Accept:"application/json"};
+      if(run)headers.Authorization="Bearer "+token;
+      const scope=e("region").value;
+      if(!["russia","moscow","spb"].includes(scope))throw Error("Invalid scope");
+      const response=await fetch(API+(run?"/api/admin/market/refresh":"/api/market/benchmarks")+"?region="+encodeURIComponent(scope),{
+        method:run?"POST":"GET",headers,cache:"no-store",credentials:"omit",signal:controller.signal
+      });
+      let raw=await response.text();
+      if(token)raw=raw.split(token).join("[hidden]");
+      try{raw=JSON.stringify(JSON.parse(raw),null,2)}catch{}
+      e("result").textContent=raw;
+      show("HTTP "+response.status+(response.ok?" · Ответ получен":" · Сервер вернул ошибку"),response.ok?"ok":"error");
+    }catch(error){
+      show(error.name==="AbortError"?"Истекло время ожидания. Сначала прочитай сохранённые результаты.":"Не удалось получить ответ от API. Проверь подключение.","error");
+    }finally{
+      clearTimeout(timeout);
+      lock(false);
+    }
+  }
+  e("form").addEventListener("submit",event=>{event.preventDefault();send(true)});
+  e("read").addEventListener("click",()=>send(false));
+  lock(false);
+  if(!localOK)show("Загрузи этот файл в репозиторий PerekupHelper и открой страницу через GitHub Pages.","error");
+})();
+</script>
+</body>
+</html>
