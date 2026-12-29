@@ -58,7 +58,7 @@ h1{font-size:clamp(38px,7vw,72px);line-height:1.04;letter-spacing:-3px;margin:22
 <div class="demo-top"><span>ПРИМЕР РАСЧЁТА СДЕЛКИ</span><span class="status">● Сделка в плюсе</span></div>
 <div class="demo-grid">
 <div><div class="profit-label">Ожидаемая чистая прибыль</div><div class="profit">8 450 ₽ <small>+28,2%</small></div><div class="bars"><i style="height:25%"></i><i style="height:42%"></i><i style="height:35%"></i><i style="height:60%"></i><i style="height:48%"></i><i style="height:82%"></i><i style="height:100%"></i><i style="height:88%"></i></div></div>
-<div class="metrics"><div class="metric"><span>Покупка</span><b>20 000 ₽</b></div><div class="metric"><span>Продажа</span><b>30 000 ₽</b></div><div class="metric"><span>Расходы</span><b>1 550 ₽</b></div><div class="metric"><span>Процент окупаемости</span><b style="color:#64d99a">42,3%</b></div></div>
+<div class="metrics"><div class="metric"><span>Покупка</span><b>20 000 ₽</b></div><div class="metric"><span>Продажа</span><b>30 000 ₽</b></div><div class="metric"><span>Расходы</span><b>1 550 ₽</b></div><div class="metric"><span>% окупаемости</span><b style="color:#64d99a">42,3%</b></div></div>
 </div></div>
 </section>
 <section class="section" id="account">
@@ -101,7 +101,7 @@ h1{font-size:clamp(38px,7vw,72px);line-height:1.04;letter-spacing:-3px;margin:22
 <section class="section" id="tools"><div class="section-head"><h2>Всё для выгодной сделки</h2><p>Набор инструментов, который помогает принимать решения на цифрах</p></div>
 <div class="cards">
 <a class="card" href="#live-scanner" style="text-decoration:none;color:inherit;border-color:#a82a3d"><div class="icon">↻</div><h3>Выгодное сейчас</h3><p>Подборка объявлений ниже рынка.</p></a>
-<a class="card" href="#calculator" style="text-decoration:none;color:inherit"><div class="icon">₽</div><h3>Калькулятор прибыли</h3><p>Учитывай расходы, комиссии и считай чистую прибыль и Процент окупаемости.</p></a>
+<a class="card" href="#calculator" style="text-decoration:none;color:inherit"><div class="icon">₽</div><h3>Калькулятор прибыли</h3><p>Учитывай расходы, комиссии и считай чистую прибыль и % окупаемости.</p></a>
 
 <div class="card"><div class="icon">⇄</div><h3>Помощник торга</h3><p>Подготовь аргументы и рассчитай выгодное предложение продавцу.</p></div>
 <a class="card" href="#history" style="text-decoration:none;color:inherit"><div class="icon">◷</div><h3>История сделок</h3><p>Сохраняй покупки и продажи, отслеживай результат.</p></a>
@@ -115,7 +115,7 @@ h1{font-size:clamp(38px,7vw,72px);line-height:1.04;letter-spacing:-3px;margin:22
 <label>Доставка, ₽<input id="delivery" min="0" step="1" type="number" value="300"/></label><label>Ремонт, ₽<input id="repair" min="0" step="1" type="number" value="500"/></label>
 <label>Комиссия площадки, ₽<input id="commission" min="0" step="1" type="number" value="500"/></label><label>Реклама и прочее, ₽<input id="extra" min="0" step="1" type="number" value="250"/></label></div>
 <button class="btn primary" disabled="" id="saveDeal" type="button">＋ Сохранить сделку</button><p class="hint">Расчёт выполняется в браузере; после входа сделки сохраняются в личном кабинете.</p><p class="hint" hidden="" id="phCalcSource"></p>
-</div><div class="calc-result"><div class="result-top">ТВОЙ РЕЗУЛЬТАТ <span id="dealStatus">● Расчёт</span></div><div class="big-profit" id="profitValue">8 450 ₽</div><div class="result-caption">Чистая прибыль</div><div class="result-stats"><div><span>Процент окупаемости</span><b id="roiValue">42,3%</b></div><div><span>Маржа</span><b id="marginValue">28,2%</b></div><div><span>Все расходы</span><b id="costValue">21 550 ₽</b></div><div><span>Безубыточная продажа</span><b id="breakEven">21 550 ₽</b></div></div>
+</div><div class="calc-result"><div class="result-top">ТВОЙ РЕЗУЛЬТАТ <span id="dealStatus">● Расчёт</span></div><div class="big-profit" id="profitValue">8 450 ₽</div><div class="result-caption">Чистая прибыль</div><div class="result-stats"><div><span>% окупаемости</span><b id="roiValue">42,3%</b></div><div><span>Маржа</span><b id="marginValue">28,2%</b></div><div><span>Все расходы</span><b id="costValue">21 550 ₽</b></div><div><span>Безубыточная продажа</span><b id="breakEven">21 550 ₽</b></div></div>
 <div class="maxbox" hidden><label>Желаемая прибыль, ₽<input id="target" min="0" step="1" type="number" value="5000"/></label><div><span>Максимальная цена покупки</span><b id="maxBuy">23 450 ₽</b></div></div>
 </div></div>
 <div class="history-box" id="history"><div class="history-head"><div><h3>История сделок</h3><p><span id="phHistoryMode">Проверяем аккаунт…</span></p></div><button class="clear-btn" disabled="" id="clearHistory" type="button">Очистить</button></div><p aria-live="polite" class="ph-auth-message" id="phDealMessage" role="status"></p><p class="hint" hidden="" id="phLocalInfo">Старые расчёты остались на этом устройстве. Чтобы их увидеть, выйди из аккаунта.</p><button class="btn secondary" hidden="" id="phDataRefresh" type="button">↻ Обновить данные</button><div class="history-empty" id="historyList">Пока нет сохранённых сделок.</div></div>
