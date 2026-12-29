@@ -140,11 +140,14 @@ h1{font-size:clamp(38px,7vw,72px);line-height:1.04;letter-spacing:-3px;margin:22
     <div class="live-notice">Объявления поступают через Visi API. Оценка площадки и ориентиры Market Engine не гарантируют цену продажи. Расчётная разница показана до расходов.</div>
     <div class="market-panel">
       <div class="live-toolbar"><div><h3>Market Engine</h3><div class="hint" id="marketStatus" role="status" aria-live="polite">Ожидаем данные…</div></div><button id="marketRefresh" class="btn secondary" type="button">↻ Обновить оценку</button></div>
+      <label class="market-scope-label">Рынок для сравнения<select id="marketScope"><option value="russia">Вся Россия</option><option value="moscow">Москва</option><option value="spb">Санкт-Петербург</option></select></label>
       <div id="marketRows" class="market-grid"></div>
-      <p class="hint">Ориентир строится по ценам объявлений, а не завершённых продаж. Повторяющиеся цены учитываются один раз; состояние телефона и продавца нужно проверять отдельно. Кнопка обновляет данные из D1 и не запускает Visi.</p>
+      <p class="hint">Выборка iPhone 13 128 ГБ: до 50 объявлений из выдачи, не завершённые продажи. Россия — общий справочный диапазон, не локальная цена продажи. Повторяющиеся цены учитываются один раз. Состояние и продавца нужно проверять отдельно. Обновление читает сохранённые данные, не расходуя запросы Visi.</p>
     </div>
     <div class="live-filters">
       <label>Поиск<input id="liveSearch" type="search" placeholder="Например, iPhone"></label>
+      <label>Регион<select id="liveRegion"><option value="">Вся Россия</option></select></label>
+      <label>Город<select id="liveCity"><option value="">Все города</option></select></label>
       <label>Площадка<select id="livePlatform"><option value="">Все площадки</option></select></label>
       <label>Категория<select id="liveCategory"><option value="">Все категории</option></select></label>
       <label>Бюджет до, ₽<input id="liveBudget" type="number" min="0" placeholder="Без лимита"></label>
@@ -153,15 +156,18 @@ h1{font-size:clamp(38px,7vw,72px);line-height:1.04;letter-spacing:-3px;margin:22
       <label>Оценка площадки<select id="liveGrade"><option value="">Все оценки</option><option value="below">Ниже рынка</option><option value="market">Рыночная цена</option><option value="above">Выше рынка</option><option value="unknown">Без оценки</option></select></label>
       <label>Тип объявлений<select id="liveType"><option value="real">Реальные</option><option value="all">Все, включая демо</option><option value="demo">Только демо</option></select></label>
     </div>
-    <div class="live-grade-overview" aria-label="Объявления из базы">
-      <div><span>Реальных объявлений в ленте</span><strong id="liveRealCount">—</strong></div>
+    <p class="hint" id="liveGeoStatus" role="status">Загружаем географию…</p>
+    <div class="live-grade-overview" aria-label="Загруженные объявления">
+      <div><span>Реальных загружено</span><strong id="liveRealCount">—</strong></div>
       <div><span>С отметкой ниже рынка</span><strong id="liveBelowCount">—</strong></div>
       <div><span>Без оценки</span><strong id="liveUnknownCount">—</strong></div>
     </div><p class="live-count" id="liveCount"></p><p id="phLiveFavoriteFeedback" class="ph-auth-message" role="status" aria-live="polite"></p>
     <div class="live-grid" id="liveList" aria-live="polite"></div>
+    <div class="live-more"><button class="btn secondary" id="liveMore" type="button" hidden>Загрузить ещё</button></div>
   </div>
 </section>
 <style>
+.market-scope-label{display:grid;gap:6px;max-width:320px;margin:12px 0;color:var(--muted);font-size:13px}.market-scope-label select{width:100%;padding:11px 12px;color:var(--text);background:#101015;border:1px solid var(--line);border-radius:9px;font:inherit}.live-more{text-align:center;margin-top:12px}.live-more [hidden]{display:none}.live-location{font-size:12px;color:var(--muted);overflow-wrap:anywhere;margin-top:5px}
 .live-panel{max-width:1000px;margin:auto;padding:20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#17171e,#101015)}
 .live-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.live-status{font-size:14px;font-weight:750;color:#aaa}.live-status[data-state="ok"]{color:#65d99b}.live-status[data-state="error"]{color:#ff7182}.live-toolbar .hint{margin-top:5px}.live-notice{margin:18px 0;padding:12px 14px;border:1px solid #ff405833;background:#ff30400b;color:#d5a5ac;border-radius:10px;font-size:12px;line-height:1.55}.live-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.live-filters label{font-size:12px;color:var(--muted)}.live-filters input,.live-filters select{display:block;width:100%;min-width:0;margin-top:7px;background:#0b0b10;border:1px solid #34343e;border-radius:9px;padding:12px;color:#fff;font-size:14px}.live-count{font-size:12px;color:var(--muted);margin:18px 0 10px}.live-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.live-item{display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);border-radius:15px;background:#0c0c11;padding:15px;min-width:0;overflow-wrap:anywhere}.live-item h3{margin:0;font-size:17px}.live-item .meta{font-size:11px;color:var(--muted)}.live-tag{align-self:flex-start;border-radius:6px;padding:5px 7px;background:#ff334f15;color:#ff8795;font-size:10px;font-weight:700}.live-money{display:grid;grid-template-columns:1fr 1fr;gap:8px}.live-money span{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}.live-money b{font-size:14px}.live-profit{border-top:1px solid var(--line);padding-top:12px}.live-profit span{color:var(--muted);font-size:11px;display:block;margin-bottom:4px}.live-profit strong{font-size:22px}.live-score{color:#ff8795;font-size:12px}.live-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.live-buttons .btn{font-size:12px;padding:9px 12px}.live-message{grid-column:1/-1;color:var(--muted);padding:20px 0}.live-toolbar button:disabled{opacity:.5;cursor:wait}@media(max-width:760px){.live-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.live-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.live-panel{padding:15px}}@media(max-width:480px){.live-grid{grid-template-columns:1fr}}
 </style>
@@ -169,7 +175,7 @@ h1{font-size:clamp(38px,7vw,72px);line-height:1.04;letter-spacing:-3px;margin:22
 <section class="section" id="scanner"><div class="section-head"><h2>DealScanner <span style="color:var(--red)">3.1</span></h2><p>Ручной анализ объявлений · без автоматической загрузки цен</p></div><div class="calc-layout"><form class="calc-form" id="dsForm"><label>Ссылка на объявление<input id="dsUrl" type="url" placeholder="https://…" required></label><label>Название и модель<input id="dsName" required maxlength="160" placeholder="iPhone 13 128 GB"></label><label>Категория<select id="dsCat"></select></label><div class="form-grid"><label>Цена покупки, ₽<input id="dsBuy" type="number" min="1" required></label><label>Ожидаемая цена продажи, ₽<input id="dsSell" type="number" min="1" required></label><label>Все доп. расходы, ₽<input id="dsCost" type="number" min="0" value="0" required></label><label>Риск по состоянию<select id="dsRisk"><option value="0">Низкий</option><option value="15">Средний</option><option value="30">Высокий</option></select></label></div><button class="btn primary">Оценить и сохранить</button><p class="hint">Сравни похожие объявления самостоятельно. Рейтинг — условная оценка по доходности и выбранному риску, не прогноз продажи.</p></form><div class="calc-result"><div class="result-top">SMART DEAL SCORE <span id="dsStatus">Ожидает расчёта</span></div><div class="big-profit" id="dsScore">— / 100</div><div class="result-caption" id="dsProfit">Введи параметры сделки</div><div class="result-stats"><div><span>ROI от закупки</span><b id="dsRoi">—</b></div><div><span>Маржа</span><b id="dsMargin">—</b></div></div><p class="hint">Формула: 2 × ROI в процентах минус штраф за риск (0, 15 или 30), в пределах 0–100.</p></div></div><div class="history-box"><div class="history-head"><h3>Сохранённые находки</h3></div><div class="ds-filters"><label>Категория<select id="dsFilter"></select></label><label>Макс. закупка, ₽<input id="dsMax" type="number" min="0" placeholder="Без лимита"></label><label>Мин. ROI, %<input id="dsMin" type="number" placeholder="Любой"></label><label>Сортировка<select id="dsSort"><option value="score">Рейтинг</option><option value="profit">Прибыль</option><option value="roi">ROI</option></select></label></div><div id="dsList"></div></div></section><style>#scanner select,#scanner input{display:block;width:100%;min-width:0;margin-top:7px;background:#0b0b10;border:1px solid #34343e;border-radius:9px;padding:12px;color:#fff;font-size:14px}.ds-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0}.ds-filters label{font-size:12px;color:var(--muted)}.ds-row{padding:14px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.ds-row a{color:#ff7182}.ds-row p{font-size:13px;color:var(--muted)}.ds-row button{margin-left:10px}</style>
 <section class="section" id="about"><div class="section-head"><h2>От идеи до результата</h2><p>PerekupHelper помогает оценить сделку до того, как ты вложишь деньги.</p></div></section>
 </main>
-<footer class="bottom"><span>© 2026 PerekupHelper. Умная перепродажа. Реальная прибыль.</span><span>Версия 3.9.3 · Market Engine</span></footer>
+<footer class="bottom"><span>© 2026 PerekupHelper. Умная перепродажа. Реальная прибыль.</span><span>Версия 3.10 · Вся Россия</span></footer>
 </div>
 <script>
 (()=>{const c=document.getElementById('snow'),x=c.getContext('2d');let w,h,flakes=[];function resize(){w=c.width=innerWidth;h=c.height=innerHeight;flakes=Array.from({length:Math.min(95,Math.floor(w/9))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+0.6,s:Math.random()*0.8+0.35,d:Math.random()*0.6-0.3}))}function draw(){x.clearRect(0,0,w,h);for(const f of flakes){x.beginPath();x.arc(f.x,f.y,f.r,0,Math.PI*2);x.fillStyle='rgba(255,255,255,.7)';x.fill();f.y+=f.s;f.x+=f.d;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}if(f.x>w+5)f.x=-5;if(f.x< -5)f.x=w+5}requestAnimationFrame(draw)}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){resize();addEventListener('resize',resize);draw()}else{c.remove()}})();
@@ -293,20 +299,55 @@ calc();render();updateAccount();
 <script>
 (()=>{'use strict';
 const API='https://perekuphelper-api.bangee228.workers.dev/api/listings';
+const GEO_API=API+'/geography';
 const e=id=>document.getElementById(id);
 const rub=n=>n===null?'—':Math.round(n).toLocaleString('ru-RU')+' ₽';
 const numeric=v=>v===null||v===''||v===undefined?null:typeof v==='number'&&Number.isFinite(v)?v:null;
 let listings=[], loading=false, loaded=false, lastError=false;
+let geoRows=[], geoBusy=false, geoReady=false, nextOffset=null, sequence=0, activeController=null;
+const geoValue=v=>typeof v==="string"&&v.trim()&&v.length<=120?v.trim():"";
 const build=(tag,cls,content)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(content!==undefined)n.textContent=content;return n};
 function status(message,state){e('liveStatus').textContent=message;e('liveStatus').dataset.state=state;}
 function validURL(value){try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)&&!u.username&&!u.password?u:null}catch{return null}}
-function normalized(d){const u=validURL(d.url);return {id:Number.isSafeInteger(d.id)&&d.id>0?d.id:null,title:String(d.title||'Без названия'),platform:String(d.platform||'Не указана'),category:String(d.category||'Другое'),url:u,price:numeric(d.price),market:numeric(d.market_price),profit:numeric(d.potential_profit),score:numeric(d.score),grade:["below","market","above"].includes(d.market_grade)?d.market_grade:"unknown",condition:typeof d.condition==="string"?d.condition.slice(0,100):"",demo:!u||u.hostname==='example.com'||u.hostname.endsWith('.example.com')};}
+function normalized(d){const u=validURL(d.url);return {id:Number.isSafeInteger(d.id)&&d.id>0?d.id:null,title:String(d.title||'Без названия'),platform:String(d.platform||'Не указана'),category:String(d.category||'Другое'),url:u,price:numeric(d.price),market:numeric(d.market_price),profit:numeric(d.potential_profit),score:numeric(d.score),grade:["below","market","above"].includes(d.market_grade)?d.market_grade:"unknown",condition:typeof d.condition==="string"?d.condition.slice(0,100):"",city:geoValue(d.city),region:geoValue(d.region),demo:!u||u.hostname==='example.com'||u.hostname.endsWith('.example.com')};}
 function options(id,key,placeholder){const select=e(id),current=select.value;select.replaceChildren(new Option(placeholder,''));for(const val of [...new Set(listings.map(d=>d[key]))].sort((a,b)=>a.localeCompare(b,'ru')))select.add(new Option(val,val));if([...select.options].some(o=>o.value===current))select.value=current;}
+function geoOptions(){
+  const region=e("liveRegion"), city=e("liveCity");
+  const currentRegion=region.value,currentCity=city.value;
+  region.replaceChildren(new Option("Вся Россия",""));
+  const regions=[...new Set(geoRows.map(d=>d.region).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ru"));
+  for(const name of regions)region.add(new Option(name,name));
+  if(geoRows.some(d=>!d.region))region.add(new Option("Регион не указан","__unknown"));
+  if([...region.options].some(o=>o.value===currentRegion))region.value=currentRegion;
+  const matching=geoRows.filter(d=>!region.value||(region.value==="__unknown"?!d.region:d.region===region.value));
+  city.replaceChildren(new Option("Все города",""));
+  for(const name of [...new Set(matching.map(d=>d.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ru")))city.add(new Option(name,name));
+  if(matching.some(d=>!d.city))city.add(new Option("Город не указан","__unknown"));
+  if([...city.options].some(o=>o.value===currentCity))city.value=currentCity;
+  const count=geoRows.filter(d=>d.region||d.city).reduce((n,d)=>n+d.count,0);
+  e("liveGeoStatus").textContent=geoReady
+    ?(count?"География сохранена у "+count+" объявлений · регионов: "+regions.length:"Пока нет сохранённых городов и регионов. Новые данные появятся после синхронизации Visi.")
+    :"География пока недоступна. Лента по всей России доступна отдельно.";
+}
+async function geoLoad(){
+  if(geoBusy)return;
+  geoBusy=true;const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
+  try{
+    const response=await fetch(GEO_API,{method:"GET",cache:"no-store",signal:c.signal});
+    if(!response.ok)throw Error("HTTP "+response.status);
+    const data=await response.json();
+    if(data.success!==true||!Array.isArray(data.locations))throw Error("Invalid geography");
+    geoRows=data.locations.filter(d=>d&&Number.isSafeInteger(d.count)&&d.count>=0).map(d=>({region:geoValue(d.region),city:geoValue(d.city),count:d.count}));
+    geoReady=true;geoOptions();
+  }catch{if(!geoReady)geoOptions();else e("liveGeoStatus").textContent="География не обновилась · показаны последние данные."}
+  finally{clearTimeout(t);geoBusy=false;}
+}
 function metric(label,value){const d=build('div');d.append(build('span','',label),build('b','',rub(value)));return d;}
 const gradeLabels={below:"Ниже рынка",market:"Рыночная цена",above:"Выше рынка",unknown:"Нет оценки площадки"};
 const gradeRank={below:3,market:2,unknown:1,above:0};
 const MARKET_API="https://perekuphelper-api.bangee228.workers.dev/api/market/benchmarks";
 const marketVariants={sim_esim:"SIM + eSIM",dual_sim:"2 SIM",unspecified:"SIM не указана"};
+const marketScopes={russia:"Россия",moscow:"Москва",spb:"Санкт-Петербург"};
 let marketRows=[], marketLoaded=false, marketBusy=false, marketError=false;
 const validAmount=n=>typeof n==="number"&&Number.isFinite(n)&&n>0;
 const validCount=n=>Number.isSafeInteger(n)&&n>=0;
@@ -319,19 +360,24 @@ function fresh(b){
   return Number.isFinite(t)&&age>=-300000&&age<=86400000;
 }
 function benchmarkValid(b){
-  return b&&b.model==="iPhone 13"&&b.storage_gb===128&&b.region==="Москва"&&Object.hasOwn(marketVariants,b.sim_variant)&&
-    b.product_key==="iphone13:128:moscow:"+b.sim_variant&&validCount(b.sample_count)&&validCount(b.unique_price_count)&&validCount(b.market_grade_count)&&
+  const scope=b&&Object.keys(marketScopes).find(k=>marketScopes[k]===b.region);
+  return b&&scope&&b.model==="iPhone 13"&&b.storage_gb===128&&Object.hasOwn(marketVariants,b.sim_variant)&&
+    b.product_key==="iphone13:128:"+scope+":"+b.sim_variant&&validCount(b.sample_count)&&validCount(b.unique_price_count)&&validCount(b.market_grade_count)&&
     b.unique_price_count<=b.sample_count&&b.market_grade_count<=b.sample_count&&["low","insufficient"].includes(b.confidence);
 }
 function marketFor(d){
-  // Match only the exact pilot model, an explicit SIM variant, and Moscow.
-  if(d.demo||!d.url||d.url.protocol!=="https:"||!(d.url.hostname==="avito.ru"||d.url.hostname.endsWith(".avito.ru"))||!d.url.pathname.startsWith("/moskva/"))return null;
+  // National snapshots are never used as local selling-price estimates.
+  if(d.demo||!d.url||d.url.protocol!=="https:"||!(d.url.hostname==="avito.ru"||d.url.hostname.endsWith(".avito.ru")))return null;
+  const city=d.city||(d.url.pathname.startsWith("/moskva/")?"Москва":d.url.pathname.startsWith("/sankt-peterburg/")?"Санкт-Петербург":"");
+  const scope=city==="Москва"?"moscow":city==="Санкт-Петербург"?"spb":null;
+  if(!scope)return null;
   const title=d.title.normalize("NFKC").trim();
   if(!/^iphone\s*13\s*[,–—-]?\s*128\s*(?:гб|gb)(?=$|[\s,;()–—-])/iu.test(title))return null;
-  if(/на\s+запчасти|муляж|реплик[аи]|копия|не\s+включается|требуется\s+ремонт/iu.test(title+" "+d.condition))return null;
+  if(/на\s+запчасти|муляж|реплик[аи]|копия|не\s+включается|ремонт|неисправ|разбит|нов(?:ый|ая|ое|ые)|запечатан|\bnew\b/iu.test(title+" "+d.condition))return null;
+  if(!/б\s*[\/.]?\s*у|бывш[а-я]*\s+в\s+употреблении|used|хорошее|отличное|удовлетворительное/iu.test(d.condition))return null;
   const variant=/\b2\s*sim\b|dual\s*sim|2\s*сим/iu.test(title)?"dual_sim":/\bsim\s*\+\s*esim\b/iu.test(title)?"sim_esim":null;
   if(!variant)return null;
-  const b=marketRows.find(x=>x.sim_variant===variant);
+  const b=marketRows.find(x=>x.region===marketScopes[scope]&&x.sim_variant===variant);
   if(!b||!fresh(b)||b.confidence!=="low"||b.sample_count<5||b.unique_price_count<5||b.market_grade_count<3||!validAmount(b.market_median))return null;
   return b;
 }
@@ -344,8 +390,10 @@ function estimate(d){
 function marketRender(){
   const box=e("marketRows");box.replaceChildren();
   e("marketRefresh").disabled=marketBusy;
-  e("marketStatus").textContent=marketBusy?"Читаем сохранённые результаты…":marketError?"Не удалось обновить сохранённые данные.":marketLoaded?(marketRows.length?"Сохранённая выборка Visi · iPhone 13 128 ГБ · Москва":"Пока нет сохранённой выборки. Запусти анализ в административном инструменте."):"Ожидаем данные…";
-  for(const b of [...marketRows].sort((a,b)=>["sim_esim","dual_sim","unspecified"].indexOf(a.sim_variant)-["sim_esim","dual_sim","unspecified"].indexOf(b.sim_variant))){
+  const scope=marketScopes[e("marketScope").value]||marketScopes.russia;
+  const selected=marketRows.filter(b=>b.region===scope);
+  e("marketStatus").textContent=marketBusy?"Читаем сохранённые результаты…":marketError?"Не удалось обновить сохранённые данные.":marketLoaded?(selected.length?"Сохранённая выборка Visi · iPhone 13 128 ГБ · "+scope:"Для региона «"+scope+"» пока нет сохранённой выборки."):"Ожидаем данные…";
+  for(const b of [...selected].sort((a,b)=>["sim_esim","dual_sim","unspecified"].indexOf(a.sim_variant)-["sim_esim","dual_sim","unspecified"].indexOf(b.sim_variant))){
     const card=build("div","market-item");
     const hasRange=validAmount(b.price_p25)&&validAmount(b.price_median)&&validAmount(b.price_p75)&&b.price_p25<=b.price_median&&b.price_median<=b.price_p75;
     card.append(build("h3","",marketVariants[b.sim_variant]),build("div","market-meta",b.sample_count+" объявлений · "+b.unique_price_count+" разных цен"));
@@ -380,13 +428,15 @@ function card(d){
   c.append(build('span','live-tag',d.demo?'ДЕМО · ТЕСТ':'ОБЪЯВЛЕНИЕ'),build('h3','',d.title),build('div','meta',d.platform+' · '+d.category));
   if(!d.demo){
     const tag=build('div','live-price-grade',gradeLabels[d.grade]);tag.dataset.grade=d.grade;c.append(tag);
+    if(d.city||d.region)c.append(build('div','live-location',[...new Set([d.city,d.region].filter(Boolean))].join(" · ")));
+    else c.append(build('div','live-location','Город и регион не указаны'));
     if(d.condition)c.append(build('div','live-grade-condition','Состояние: '+d.condition));
   }
   const est=estimate(d);const money=build('div','live-money');money.append(metric('Цена покупки',d.price),metric(est.reference?'Ориентир Market Engine':'Ориентир продажи',est.sale));c.append(money);
   if(est.delta!==null){
     const p=build('div','live-profit');p.append(build('span','',est.reference?'Оценка разницы до расходов':'Разница до расходов'));
     const value=build('strong','',(est.delta>0?'+':'')+rub(est.delta));value.style.color=est.delta>=0?'#65d99b':'#ff7182';p.append(value);c.append(p);
-    if(est.reference)c.append(build('div','market-reference','Ориентир по объявлениям с отметкой market · низкая достоверность. Проверь состояние и расходы.'));
+    if(est.reference)c.append(build('div','market-reference','Ориентир: '+est.reference.region+' · низкая достоверность. Проверь состояние и расходы.'));
   }else{
     c.append(build('div','live-score','Нет числовой оценки рынка. Потенциальная прибыль пока неизвестна.'));
   }
@@ -421,12 +471,52 @@ function render(){
   const ascPrice=(a,b)=>(a.price??Infinity)-(b.price??Infinity);
   const desc=(a,b,key)=>(b[key]??-Infinity)-(a[key]??-Infinity);
   filtered.sort((a,b)=>sort==='grade'?gradeRank[b.grade]-gradeRank[a.grade]||ascPrice(a,b):sort==='price'?ascPrice(a,b):sort==='profit'?((estimate(b).delta??-Infinity)-(estimate(a).delta??-Infinity)||0):desc(a,b,sort));
-  const box=e('liveList');box.replaceChildren();e('liveCount').textContent=loaded?'Показано '+filtered.length+' из '+base.length:'';
+  const box=e('liveList');box.replaceChildren();e('liveCount').textContent=loaded?'Показано '+filtered.length+' из '+base.length+' загруженных'+(nextOffset!==null?' · есть ещё объявления':''):'';
   if(!filtered.length){box.append(build('div','live-message',!loaded?(lastError?'Не удалось получить данные. Попробуй обновить.':'Загрузка предложений…'):base.length?'Нет предложений по выбранным фильтрам.':'В ленте нет объявлений выбранного типа.'));return}
   for(const d of filtered)box.append(card(d));
 }
-async function refresh(){if(loading)return;loading=true;e('liveRefresh').disabled=true;status('Обновление…','loading');const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);try{const response=await fetch(API,{method:'GET',cache:'no-store',signal:controller.signal});if(!response.ok)throw Error('HTTP '+response.status);const data=await response.json();if(data.success!==true||!Array.isArray(data.listings))throw Error('Некорректный ответ');listings=data.listings.filter(d=>d&&typeof d==='object').map(normalized);loaded=true;lastError=false;options('livePlatform','platform','Все площадки');options('liveCategory','category','Все категории');status('● Сервер подключён','ok');e('liveUpdated').textContent='Последнее обновление: '+new Date().toLocaleTimeString('ru-RU');}catch{lastError=true;status(loaded?'● Нет связи · показаны последние данные':'● Не удалось подключиться','error');if(!loaded)e('liveUpdated').textContent='Проверь подключение и повтори попытку';}finally{clearTimeout(timeout);loading=false;e('liveRefresh').disabled=false;render();}}
-for(const id of ['liveSearch','livePlatform','liveCategory','liveBudget','liveMinProfit','liveSort','liveGrade','liveType'])e(id).addEventListener('input',render);e('liveRefresh').addEventListener('click',()=>{refresh();marketLoad()});e('marketRefresh').addEventListener('click',marketLoad);for(const id of ['buy','sell','itemName'])e(id).addEventListener('input',()=>{e('phCalcSource').hidden=true;e('phCalcSource').textContent=''});window.addEventListener('ph:data',render);render();refresh();marketLoad();setInterval(()=>{if(!document.hidden)refresh()},60000);setInterval(()=>{if(!document.hidden)marketLoad()},300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+async function refresh(append=false,force=false){
+  if(loading&&!force)return;
+  if(append&&nextOffset===null)return;
+  if(activeController)activeController.abort();
+  const seq=++sequence,controller=new AbortController();activeController=controller;
+  loading=true;e('liveRefresh').disabled=true;e('liveMore').disabled=true;status('Обновление…','loading');
+  const timeout=setTimeout(()=>controller.abort(),12000);
+  const url=new URL(API);
+  const region=e('liveRegion').value,city=e('liveCity').value;
+  if(region)url.searchParams.set('region',region);
+  if(city)url.searchParams.set('city',city);
+  url.searchParams.set('limit','100');
+  if(append)url.searchParams.set('offset',String(nextOffset));
+  try{
+    const response=await fetch(url.href,{method:'GET',cache:'no-store',signal:controller.signal});
+    if(!response.ok)throw Error('HTTP '+response.status);
+    const data=await response.json();if(data.success!==true||!Array.isArray(data.listings))throw Error('Некорректный ответ');
+    if(seq!==sequence)return;
+    const batch=data.listings.filter(d=>d&&typeof d==='object').map(normalized);
+    const combined=append?[...listings,...batch]:batch;
+    listings=[...new Map(combined.map((d,i)=>[d.id!==null?"id:"+d.id:d.url?.href||"row:"+i,d])).values()];
+    nextOffset=data.has_more===true&&Number.isSafeInteger(data.next_offset)&&data.next_offset>0?data.next_offset:null;
+    loaded=true;lastError=false;options('livePlatform','platform','Все площадки');options('liveCategory','category','Все категории');status('● Сервер подключён','ok');e('liveUpdated').textContent='Последнее обновление: '+new Date().toLocaleTimeString('ru-RU');
+  }catch{if(seq!==sequence)return;lastError=true;status(loaded?'● Нет связи · показаны последние данные':'● Не удалось подключиться','error');if(!loaded)e('liveUpdated').textContent='Проверь подключение и повтори попытку';}
+  finally{clearTimeout(timeout);if(seq===sequence){loading=false;activeController=null;e('liveRefresh').disabled=false;e('liveMore').disabled=false;e('liveMore').hidden=nextOffset===null;render();}}
+}
+function changeGeo(regionChanged){
+  if(regionChanged){e("liveCity").value="";geoOptions()}
+  listings=[];loaded=false;lastError=false;nextOffset=null;e("liveMore").hidden=true;render();refresh(false,true);
+}
+for(const id of ['liveSearch','livePlatform','liveCategory','liveBudget','liveMinProfit','liveSort','liveGrade','liveType'])e(id).addEventListener('input',render);
+e("liveRegion").addEventListener("change",()=>changeGeo(true));
+e("liveCity").addEventListener("change",()=>changeGeo(false));
+e("marketScope").addEventListener("change",marketRender);
+e('liveRefresh').addEventListener('click',()=>{refresh(false,true);geoLoad();marketLoad()});
+e('liveMore').addEventListener('click',()=>refresh(true));
+e('marketRefresh').addEventListener('click',marketLoad);
+for(const id of ['buy','sell','itemName'])e(id).addEventListener('input',()=>{e('phCalcSource').hidden=true;e('phCalcSource').textContent=''});
+window.addEventListener('ph:data',render);render();refresh();geoLoad();marketLoad();
+setInterval(()=>{if(!document.hidden){if(listings.length<=100)refresh();geoLoad()}},60000);
+setInterval(()=>{if(!document.hidden)marketLoad()},300000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(listings.length<=100)refresh();geoLoad()}});
 })();
 </script>
 <script>(()=>{const e=id=>document.getElementById(id);let saved=[],current=null;try{const a=JSON.parse(localStorage.getItem('ph_hybrid_searches')||'[]');if(Array.isArray(a))saved=a.filter(x=>x&&typeof x.q==='string'&&['rossiya','moskva','moskovskaya_oblast','balashiha'].includes(x.region)).slice(0,100)}catch{}function links(x){const a=new URL('https://www.avito.ru/'+x.region);a.searchParams.set('q',x.q);if(x.budget>0)a.searchParams.set('pmax',String(x.budget));const y=new URL('https://youla.ru/all');y.searchParams.set('q',x.q);const v=new URL('https://vk.com/market');v.searchParams.set('q',x.q);return [['Авито',a],['Юла',y],['VK Маркет',v]]}function show(x){current=x;e('hyLinks').replaceChildren();for(const [name,url] of links(x)){const a=document.createElement('a');a.className='btn secondary';a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=name+' ↗';e('hyLinks').append(a)}e('hySave').disabled=false;e('hyAnalyze').disabled=false;e('hyMessage').textContent='Поиск: '+x.q}function persist(){try{localStorage.setItem('ph_hybrid_searches',JSON.stringify(saved));e('hyMessage').textContent='Запросы сохранены на устройстве.'}catch{e('hyMessage').textContent='Не удалось сохранить запросы.'}render()}function render(){const root=e('hySaved');root.replaceChildren();if(!saved.length){root.textContent='Пока нет сохранённых запросов.';return}saved.forEach((x,i)=>{const row=document.createElement('div');row.className='ds-row';const t=document.createElement('strong');t.textContent=x.q+(x.budget?' · до '+x.budget+' ₽':'');const b=document.createElement('button');b.type='button';b.className='clear-btn';b.textContent='Открыть поиск';b.onclick=()=>{e('hyQuery').value=x.q;e('hyBudget').value=x.budget||'';e('hyRegion').value=x.region;show(x)};const d=document.createElement('button');d.type='button';d.className='clear-btn';d.textContent='Удалить';d.onclick=()=>{saved.splice(i,1);persist()};row.append(t,b,d);root.append(row)})}e('hyForm').addEventListener('submit',ev=>{ev.preventDefault();const q=e('hyQuery').value.trim();if(!q)return;show({q,budget:Number(e('hyBudget').value)||0,region:e('hyRegion').value})});e('hySave').onclick=()=>{if(!current)return;saved=[current,...saved.filter(x=>JSON.stringify(x)!==JSON.stringify(current))].slice(0,100);persist()};e('hyAnalyze').onclick=()=>{if(!current)return;e('dsName').value=current.q;location.hash='scanner';e('dsUrl').focus()};render()})();</script>
