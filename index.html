@@ -118,7 +118,7 @@ h1{font-size:clamp(38px,7vw,72px);line-height:1.04;letter-spacing:-3px;margin:22
   </div>
   <a class="btn secondary ph-link-url" id="phOpenBot" href="#" target="_blank" rel="noopener noreferrer" hidden>Открыть бота ↗</a>
   <button class="btn secondary" id="phUnlink" type="button" hidden>Отвязать Telegram</button>
-  <p class="ph-auth-help">FREE — общая лента; PRO — 5 мониторингов; PREMIUM — 30. Оплата пока не подключена.</p>
+  <p class="ph-auth-help">FREE — до 12 объявлений с задержкой от 30 минут. PRO — полная лента и 5 мониторингов; PREMIUM — полная лента и 30 мониторингов. Оплата пока не подключена.</p>
   <p class="ph-auth-message" id="phCommerceMessage" role="status"></p>
   <a class="btn primary ph-link-url" href="#monitors">Мои мониторинги</a>
 </div>
@@ -166,7 +166,9 @@ h1{font-size:clamp(38px,7vw,72px);line-height:1.04;letter-spacing:-3px;margin:22
 <a class="card" href="#favorites" style="text-decoration:none;color:inherit"><div class="icon">☆</div><h3>Избранное</h3><p>Сохраняй объявления в личном кабинете.</p></a>
 
 </div></section>
-<section id="live-scanner" style="margin:24px auto;max-width:1100px;padding:20px;border:1px solid #444;border-radius:16px"><h2>Выгодное сейчас</h2><div class="u-grade-filters" role="group" aria-label="Оценка рынка"><button id="uGrade_all" class="u-grade-filter all" type="button" aria-pressed="true">Все</button><button id="uGrade_below" class="u-grade-filter below" type="button" aria-pressed="false">Ниже рынка</button><button id="uGrade_market" class="u-grade-filter market" type="button" aria-pressed="false">Рыночная цена</button><button id="uGrade_above" class="u-grade-filter above" type="button" aria-pressed="false">Выше рынка</button><button id="uGrade_none" class="u-grade-filter none" type="button" aria-pressed="false">Без оценки</button></div><form class="form-grid" id="universalForm"><label>Регион<select id="ur"><option value="">Вся Россия</option></select></label><label>Город или населённый пункт<input autocomplete="off" disabled="" id="uc" list="ucList" placeholder="Весь регион"/><datalist id="ucList"></datalist></label><label hidden="">Ссылка на поиск Авито (необязательно)<input id="uu" placeholder="https://www.avito.ru/moskva" type="hidden"/></label><label>Бюджет до, ₽<input id="ub" max="1000000000" min="0" type="number" value="0"/></label><label hidden="">Расходы, ₽<input id="ue" max="1000000000" min="0" type="hidden" value="1500"/></label><label hidden="">Ожидаемая цена продажи, ₽ (вручную)<input id="us" max="1000000000" min="0" type="hidden" value="0"/></label><label>Категория<select id="uCategory"><option value="">Все товары</option><option value="Смартфоны">Смартфоны</option><option value="Консоли">Игровые приставки</option><option value="Планшеты">Планшеты</option><option value="Ноутбуки">Ноутбуки</option><option value="Аксессуары">Аксессуары</option><option value="Другое">Другие товары</option></select></label><label>Сортировка<select id="uSort"><option value="value">Сначала выгоднее</option><option value="price">Сначала дешевле</option><option value="recent">Сначала свежие</option></select></label><button class="btn u-primary" type="submit">Обновить ленту</button></form><p id="ustatus" role="status"></p><p class="hint" id="uSyncTime" role="status"></p><p id="phLiveFavoriteFeedback" role="status"></p><div class="live-grid" id="uresults"></div><div class="compact-pager" id="uresultsPager"></div></section><section class="section" id="calculator"><div class="section-head"><h2>Калькулятор сделки</h2><p>Введи цены и расходы — результат пересчитается автоматически</p></div>
+<section id="live-scanner" style="margin:24px auto;max-width:1100px;padding:20px;border:1px solid #444;border-radius:16px"><h2>Выгодное сейчас</h2><div class="ph-feed-access" id="uAccessBox"><div><strong id="uAccessTitle">Доступ к ленте</strong><p id="uAccessText">Проверяем тариф…</p></div><a id="uAccessAction" class="btn primary" href="#account" hidden>Тарифы и доступ</a></div><div class="u-grade-filters" role="group" aria-label="Оценка рынка"><button id="uGrade_all" class="u-grade-filter all" type="button" aria-pressed="true">Все</button><button id="uGrade_below" class="u-grade-filter below" type="button" aria-pressed="false">Ниже рынка</button><button id="uGrade_market" class="u-grade-filter market" type="button" aria-pressed="false">Рыночная цена</button><button id="uGrade_above" class="u-grade-filter above" type="button" aria-pressed="false">Выше рынка</button><button id="uGrade_none" class="u-grade-filter none" type="button" aria-pressed="false">Без оценки</button></div><form class="form-grid" id="universalForm"><label>Регион<select id="ur"><option value="">Вся Россия</option></select></label><label>Город или населённый пункт<input autocomplete="off" disabled="" id="uc" list="ucList" placeholder="Весь регион"/><datalist id="ucList"></datalist></label><label hidden="">Ссылка на поиск Авито (необязательно)<input id="uu" placeholder="https://www.avito.ru/moskva" type="hidden"/></label><label>Бюджет до, ₽<input id="ub" max="1000000000" min="0" type="number" value="0"/></label><label hidden="">Расходы, ₽<input id="ue" max="1000000000" min="0" type="hidden" value="1500"/></label><label hidden="">Ожидаемая цена продажи, ₽ (вручную)<input id="us" max="1000000000" min="0" type="hidden" value="0"/></label><label>Категория<select id="uCategory"><option value="">Все товары</option><option value="Смартфоны">Смартфоны</option><option value="Консоли">Игровые приставки</option><option value="Планшеты">Планшеты</option><option value="Ноутбуки">Ноутбуки</option><option value="Аксессуары">Аксессуары</option><option value="Другое">Другие товары</option></select></label><label>Сортировка<select id="uSort"><option value="value">Сначала выгоднее</option><option value="price">Сначала дешевле</option><option value="recent">Сначала свежие</option></select></label><button class="btn u-primary" type="submit">Обновить ленту</button></form><p id="ustatus" role="status"></p><p class="hint" id="uSyncTime" role="status"></p><p id="phLiveFavoriteFeedback" role="status"></p><div class="live-grid" id="uresults"></div><div class="compact-pager" id="uresultsPager"></div></section><style>
+.ph-feed-access{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 16px;margin:12px 0 16px;border:1px solid #66303c;border-radius:13px;background:linear-gradient(110deg,#301820,#1b171e)}.ph-feed-access strong{font-size:15px;color:#fff}.ph-feed-access p{margin:5px 0 0;font-size:13px;color:#d4c3ce;line-height:1.45}.ph-feed-access[data-mode="full"]{border-color:#2f5145;background:#18251f}.ph-feed-access[data-mode="full"] strong{color:#8ce4b1}.ph-feed-access .btn{flex-shrink:0}.ph-feed-access [hidden]{display:none!important}@media(max-width:600px){.ph-feed-access{align-items:flex-start;flex-direction:column}.ph-feed-access .btn{width:100%;text-align:center}}
+</style><section class="section" id="calculator"><div class="section-head"><h2>Калькулятор сделки</h2><p>Введи цены и расходы — результат пересчитается автоматически</p></div>
 <div class="calc-layout"><div class="calc-form">
 <label>Название товара<input id="itemName" placeholder="Например, iPhone 12 128 GB" type="text"/></label>
 <div class="form-grid"><label>Цена покупки, ₽<input id="buy" min="0" step="1" type="number" value="20000"/></label><label>Цена продажи, ₽<input id="sell" min="0" step="1" type="number" value="30000"/></label>
@@ -201,7 +203,7 @@ h1{font-size:clamp(38px,7vw,72px);line-height:1.04;letter-spacing:-3px;margin:22
 <style>#scanner select,#scanner input{display:block;width:100%;min-width:0;margin-top:7px;background:#0b0b10;border:1px solid #34343e;border-radius:9px;padding:12px;color:#fff;font-size:14px}.ds-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0}.ds-filters label{font-size:12px;color:var(--muted)}.ds-row{padding:14px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.ds-row a{color:#ff7182}.ds-row p{font-size:13px;color:var(--muted)}.ds-row button{margin-left:10px}</style>
 <section class="section" id="about"><div class="section-head"><h2>От идеи до результата</h2><p>PerekupHelper помогает оценить сделку до того, как ты вложишь деньги.</p></div></section>
 </main>
-<footer class="bottom"><span>© 2026 PerekupHelper. Все права защищены.</span><span>Версия 8.1</span></footer>
+<footer class="bottom"><span>© 2026 PerekupHelper. Все права защищены.</span><span>Версия 8.3</span></footer>
 </div>
 <script>
 (()=>{const c=document.getElementById('snow'),x=c.getContext('2d');let w,h,flakes=[];function resize(){w=c.width=innerWidth;h=c.height=innerHeight;flakes=Array.from({length:Math.min(95,Math.floor(w/9))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+0.6,s:Math.random()*0.8+0.35,d:Math.random()*0.6-0.3}))}function draw(){x.clearRect(0,0,w,h);for(const f of flakes){x.beginPath();x.arc(f.x,f.y,f.r,0,Math.PI*2);x.fillStyle='rgba(255,255,255,.7)';x.fill();f.y+=f.s;f.x+=f.d;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}if(f.x>w+5)f.x=-5;if(f.x< -5)f.x=w+5}requestAnimationFrame(draw)}if(!matchMedia('(prefers-reduced-motion: reduce)').matches){resize();addEventListener('resize',resize);draw()}else{c.remove()}})();
@@ -215,7 +217,7 @@ const num=id=>Math.max(0,Number(el(id).value)||0);
 const rub=n=>Math.round(Number(n)||0).toLocaleString('ru-RU')+' ₽';
 let guestDeals=[];
 try{const a=JSON.parse(localStorage.getItem('ph_deals')||'[]');if(Array.isArray(a))guestDeals=a.filter(x=>x&&Number.isFinite(x.buy)&&Number.isFinite(x.sell)).slice(0,100)}catch{}
-let mode="checking",accountId=null,revision=0,cloudDeals=[],favorites=[],stats=null,loaded=false,busy=false,message="",kind="",favoriteMessage="";
+let mode="checking",accountId=null,revision=0,cloudDeals=[],favorites=[],stats=null,loaded=false,busy=false,message="",kind="",favoriteMessage="",favoritesDelayed=0;
 const account=()=>mode==="account";
 const build=(tag,className,text)=>{const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n};
 const notify=(text,type="")=>{message=text;kind=type};
@@ -224,6 +226,7 @@ function friendly(err){
  if(err.status===409)return "Достигнут лимит в 500 записей.";
  if(err.status===400)return "Проверь название и суммы сделки.";
  if(err.status===404)return "Объявление больше недоступно.";
+ if(err.status===403&&err.code==="SUBSCRIPTION_REQUIRED")return "Объявление вне бесплатной подборки. Обнови ленту.";
  return "Не удалось связаться с сервером.";
 }
 function dateText(value){const s=String(value||"");const d=new Date(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(s)?s.replace(" ","T")+"Z":s);return Number.isFinite(d.getTime())?d.toLocaleDateString("ru-RU"):"—"}
@@ -255,6 +258,7 @@ function render(){
  const favBox=el("phFavoritesList");favBox.replaceChildren();
  el("phFavoritesLogin").hidden=mode!=="guest";el("phFavoritesRefresh").hidden=!account();el("phFavoritesRefresh").disabled=busy;el("phFavoriteFeedback").textContent=account()?favoriteMessage:"";el("phLiveFavoriteFeedback").textContent=account()?favoriteMessage:"";
  el("phFavoritesStatus").textContent=mode==="guest"?"Войди, чтобы сохранять объявления.":mode==="checking"?"":!loaded?(busy?"Загрузка избранного…":"Не удалось загрузить. Обнови данные в истории сделок."):(favorites.length?"Сохранено: "+favorites.length+(busy?" · обновление…":""):"Пока нет избранных объявлений.");
+ if(account()&&loaded&&favoritesDelayed)el("phFavoritesStatus").textContent+=" · Новые обновления скрыты до окончания задержки: "+favoritesDelayed;
  for(const d of favorites){
    const c=build("article","live-item");
    let u=null;try{const a=new URL(d.url);if(["http:","https:"].includes(a.protocol)&&!a.username&&!a.password)u=a}catch{}
@@ -268,7 +272,7 @@ function render(){
 }
 function apply(data){
  if(!Array.isArray(data.deals)||!Array.isArray(data.favorites)||!data.stats)throw Error("Invalid account data");
- cloudDeals=data.deals;favorites=data.favorites;stats=data.stats;loaded=true;
+ cloudDeals=data.deals;favorites=data.favorites;stats=data.stats;favoritesDelayed=Number(data.favorites_delayed)||0;loaded=true;
 }
 async function refresh(){
  if(!account()||busy)return;
@@ -294,7 +298,7 @@ async function mutate(path,body,done){
 function updateAccount(){
  const next=window.PHAuth?.state()||{mode:"checking"};
  if(next.mode===mode&&(next.id||null)===accountId)return;
- revision++;mode=next.mode;accountId=next.id||null;cloudDeals=[];favorites=[];stats=null;loaded=false;busy=false;favoriteMessage="";notify("");render();if(account())refresh();
+ revision++;mode=next.mode;accountId=next.id||null;cloudDeals=[];favorites=[];stats=null;loaded=false;busy=false;favoriteMessage="";favoritesDelayed=0;notify("");render();if(account())refresh();
 }
 window.PHData=Object.freeze({
  isFavorite:id=>account()&&favorites.some(d=>d.id===id),
@@ -342,7 +346,13 @@ e("phLoginTab").onclick=()=>{if(!busy)setMode("login")};e("phRegisterTab").oncli
 e("phAuthForm").onsubmit=async ev=>{ev.preventDefault();if(busy)return;const r=mode==="register";const body={email:e("phEmail").value.trim(),password:e("phPassword").value};if(r){body.username=e("phUsername").value.trim();body.beta_code=e("phBeta").value}lock(true);notify(r?"Регистрируем аккаунт…":"Выполняем вход…");e("phResend").hidden=true;try{const data=await request(r?"/register":"/login","POST",body);if(r){setMode("login");notify("Проверь почту и папку «Спам», затем перейди по ссылке подтверждения и войди. Если аккаунт уже зарегистрирован, используй обычный вход.","ok")}else{if(!/^[a-f0-9]{64}$/.test(data.token)||!data.user||!Number.isFinite(Date.parse(data.expires_at)))throw Error("Invalid session");token=data.token;expires=data.expires_at;store();showProfile(data.user);notify("Вход выполнен.","ok")}}catch(err){notify(friendly(err),"error");if(err.code==="EMAIL_NOT_VERIFIED"&&!r)e("phResend").hidden=false}finally{e("phBeta").value="";lock(false)}};
 e("phResend").onclick=async()=>{if(busy)return;if(!e("phAuthForm").reportValidity())return;const body={email:e("phEmail").value.trim(),password:e("phPassword").value};lock(true);notify("Запрашиваем письмо…");try{await request("/resend","POST",body);e("phPassword").value="";e("phResend").hidden=true;notify("Проверь входящие письма и спам. Затем попробуй войти.","ok")}catch(err){notify(friendly(err),"error")}finally{lock(false)}};
 e("phLogout").onclick=async()=>{if(busy)return;lock(true);notify("Выходим…");try{await request("/logout","POST");clear();guest();setMode("login");notify("Ты вышел из аккаунта.","ok")}catch(err){notify("Не удалось завершить сессию на сервере. Повтори попытку.","error")}finally{lock(false)}};
+async function feedRequest(params,signal){
+  const headers={Accept:"application/json"};
+  if(currentUser&&token)headers.Authorization="Bearer "+token;
+  return fetch(API+"/listings?"+new URLSearchParams(params).toString(),{method:"GET",headers,cache:"no-store",credentials:"omit",signal});
+}
 window.PHAuth=Object.freeze({
+  feed:feedRequest,
   state:()=>currentUser?{mode:"account",id:currentUser.id}:token?{mode:"checking"}:{mode:"guest"},
   request:(path,method="GET",body)=>{if(!currentUser||!token) return Promise.reject(Object.assign(Error("Unauthorized"),{status:401}));if(!["/account/data","/account/deals","/account/deals/delete","/account/deals/clear","/account/favorites","/account/commerce","/account/commerce/link/create","/account/commerce/link/claim","/account/commerce/link/confirm","/account/commerce/link/unlink","/account/commerce/monitor/create","/account/commerce/monitor/change"].includes(path)) return Promise.reject(Error("Unsupported request"));return request(path,method,body)},
   recheck:restore
@@ -355,7 +365,7 @@ setMode("login");restore();
 const names={"":"Все товары","Смартфоны":"Смартфоны","Консоли":"Игровые приставки","Планшеты":"Планшеты","Ноутбуки":"Ноутбуки","Аксессуары":"Аксессуары","Другое":"Другие товары"};
 let applied={},page=0,total=0,displaySize=0,running=false,requestId=0,activeController=null,loadedSignature=null;
 const gradeLabels={all:"Все",below:"Ниже рынка",market:"Рыночная цена",above:"Выше рынка",none:"Без оценки"};
-let selectedGrade="all";
+let selectedGrade="all",feedAccess=null;
 function updateGradeButtons(counts){
   for(const [key,label] of Object.entries(gradeLabels)){
     const button=e('uGrade_'+key);
@@ -386,7 +396,25 @@ function readFilters(){
   }
   return p;
 }
+function renderAccess(info){
+  const preview=info.mode==="preview";
+  e('uAccessBox').dataset.mode=info.mode;
+  e('uAccessTitle').textContent=preview?"Бесплатная подборка":"Полный доступ · "+String(info.plan).toUpperCase();
+  e('uAccessText').textContent=preview?"До "+info.max_listings+" объявлений · задержка от "+info.delay_minutes+" минут. В PRO и PREMIUM — вся лента.":"Все доступные объявления без искусственной задержки.";
+  e('uAccessAction').hidden=!preview;
+  e('uAccessAction').textContent=window.PHAuth?.state().mode==="account"?"Тарифы и доступ":"Войти в аккаунт";
+  feedAccess=info;
+}
+function clearFeed(){
+  if(activeController)activeController.abort();
+  ++requestId;running=false;activeController=null;items=[];page=0;total=0;loadedSignature=null;feedAccess=null;
+  e('uresults').replaceChildren();e('uresultsPager').replaceChildren();
+  e('uSyncTime').textContent='';e('uAccessTitle').textContent='Доступ к ленте';e('uAccessText').textContent='Проверяем тариф…';e('uAccessAction').hidden=true;e('uAccessBox').dataset.mode='';
+  updateCounts(Object.fromEntries(Object.keys(names).filter(Boolean).map(key=>[key,0])));
+  updateGradeButtons(Object.fromEntries(Object.keys(gradeLabels).map(key=>[key,0])));
+}
 function syncStatus(info){
+  if(feedAccess?.mode==="preview"){e('uSyncTime').textContent='';return;}
   const node=e('uSyncTime');
   if(!info?.last_sync){node.textContent='Время синхронизации пока неизвестно.';return}
   const value=String(info.last_sync);
@@ -396,6 +424,7 @@ function syncStatus(info){
   node.textContent='Синхронизация: '+date.toLocaleString('ru-RU',{timeZone:'Europe/Moscow',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' МСК'+(stale?' · Обновление задерживается':(info.retrying??info.delayed)?' · Повторяем синхронизацию':'');
 }
 async function load(manual=false,targetPage=page,navigate=false){
+  if(feedAccess?.mode==="full"&&Number(feedAccess.expires_at)*1000<=Date.now()){clearFeed();manual=true;targetPage=0;}
   if(running&&!manual&&!navigate)return;
   if(activeController)activeController.abort();
   const id=++requestId,controller=new AbortController();activeController=controller;
@@ -411,9 +440,13 @@ async function load(manual=false,targetPage=page,navigate=false){
     const u=new URL('https://perekuphelper-api.bangee228.workers.dev/api/listings');
     u.searchParams.set('deals','1');u.searchParams.set('feed_v','2');u.searchParams.set('limit',String(size));u.searchParams.set('offset',String(p*size));
     for(const [k,v] of Object.entries(filters))u.searchParams.set(k,v);
-    const r=await fetch(u,{cache:'no-store',signal:controller.signal});
+    const r=await window.PHAuth.feed(u.searchParams,controller.signal);
     const d=await r.json();if(!r.ok||!d.success||!Array.isArray(d.listings))throw Error('Лента недоступна');
-    if(!Number.isSafeInteger(d.total)||d.total<0||d.grade!==filters.grade||!d.grade_counts||!Object.keys(gradeLabels).every(k=>Number.isSafeInteger(d.grade_counts[k])&&d.grade_counts[k]>=0))throw Error('Требуется API 7.1');
+    if(!Number.isSafeInteger(d.total)||d.total<0||d.grade!==filters.grade||!d.grade_counts||!Object.keys(gradeLabels).every(k=>Number.isSafeInteger(d.grade_counts[k])&&d.grade_counts[k]>=0))throw Error('Требуется API 8.3');
+    const access=d.feed_access;
+    if(!access||!["preview","full"].includes(access.mode)||
+       access.mode==="preview"&&(!Number.isSafeInteger(access.max_listings)||!Number.isSafeInteger(access.delay_minutes)||d.total>access.max_listings)||
+       access.mode==="full"&&(!["pro","premium"].includes(access.plan)||!Number.isSafeInteger(access.expires_at)))throw Error('Требуется API 8.3');
     return d;
   }
   try{
@@ -424,7 +457,7 @@ async function load(manual=false,targetPage=page,navigate=false){
     const next=d.listings.map(x=>{let photos=[];try{photos=Array.isArray(x.photos)?x.photos:JSON.parse(x.photos||'[]')}catch{}return {...x,photos:Array.isArray(photos)?photos:[]}});
     const signature=JSON.stringify(next);
     if(signature!==loadedSignature||manual||navigate){items=next;renderCards();loadedSignature=signature}
-    applied={...filters};page=targetPage;total=d.total;displaySize=size;
+    applied={...filters};page=targetPage;total=d.total;displaySize=size;renderAccess(d.feed_access);
     updateCounts(d.category_counts);
     updateGradeButtons(d.grade_counts);
     e('ustatus').textContent=total?'Предложений: '+total:'Пока нет подходящих предложений.';
@@ -433,7 +466,7 @@ async function load(manual=false,targetPage=page,navigate=false){
   }catch(err){
     if(id!==requestId)return;
     if(loadedSignature!==null){selectedGrade=applied.grade;updateGradeButtons()}
-    e('ustatus').textContent=err.message==='Требуется API 7.1'?'Сначала обновите сервер до версии 7.1.':loadedSignature!==null?'Не удалось обновить ленту. Показаны последние полученные объявления.':'Не удалось загрузить ленту. Повторим автоматически.';
+    e('ustatus').textContent=err.message==='Требуется API 8.3'?'Сначала обновите сервер до версии 8.3.':loadedSignature!==null?'Не удалось обновить ленту. Показаны последние полученные объявления.':'Не удалось загрузить ленту. Повторим автоматически.';
   }finally{clearTimeout(timeout);if(id===requestId){running=false;button.disabled=false;activeController=null;renderPager()}}
 }
 e('universalForm').addEventListener('submit',ev=>{ev.preventDefault();load(true)});
@@ -443,6 +476,7 @@ e('uSort').addEventListener('change',()=>load(true));
 let resizeTimer;
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(displaySize!==pageSize())load(false)},250)});
 window.addEventListener('ph:data',()=>{for(const star of e('uresults').querySelectorAll('[data-favorite-id]')){const id=Number(star.dataset.favoriteId);star.textContent=window.PHData.starText(id);star.disabled=window.PHData.starDisabled()}});
+window.addEventListener('ph:account',()=>{clearFeed();load(true)});
 load(true);
 setInterval(()=>{if(!document.hidden)load(false)},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load(false)});
